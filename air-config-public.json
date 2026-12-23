@@ -1,0 +1,39 @@
+﻿{
+  "protocol_version": "0.1.0",
+  "deployment_maturity_stage": "pre_ai_paper_based",
+  "organisation": "Public Sector Demonstration Cluster",
+  "industry": "Public Service",
+  "geography": "South Africa",
+  "linguistic_and_population_context": [
+    "isiZulu",
+    "Setswana",
+    "Sesotho",
+    "English"
+  ],
+  "profile_directory": "./profiles",
+  "default_sector_type": "school",
+  "governance_parameters": {
+    "base_confidence_threshold": 0.95,
+    "min_human_review_seconds": 20,
+    "max_consecutive_reviews_before_fatigue": 12,
+    "max_override_rate_before_downgrade": 0.1,
+    "auto_downgrade_on_rubber_stamp": true,
+    "default_autonomy_mode": "human_only_skill_reserve"
+  },
+  "value_realisation": {
+    "metric_mode": "public_value_safeguarding_and_service_continuity"
+  },
+  "dashboard_config": {
+    "mode": "public_sector_readiness_governance",
+    "branding": {
+      "palette": "silk_air_public",
+      "logo_text": "_S.I.L.K A.I.R.™",
+      "subtitle": "Open A.I.R. Protocol™ Public Sector v0.1"
+    }
+  },
+  "trace_output": {
+    "format": "jsonld",
+    "path": "./air-trace-public.jsonld"
+  }
+}
+

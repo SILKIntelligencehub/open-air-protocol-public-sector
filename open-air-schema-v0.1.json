@@ -1,0 +1,226 @@
+﻿{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://open-air-protocol.org/schemas/public-sector/v0.1",
+  "title": "Open A.I.R. Public Sector Readiness & Governance Schema v0.1",
+  "type": "object",
+  "required": [
+    "protocol_version",
+    "sector_type",
+    "deployment_maturity_stage",
+    "organization_context",
+    "foundational_infrastructure_readiness",
+    "silk_diagnostic_baseline",
+    "safeguarding_declarations",
+    "units_of_governance"
+  ],
+  "properties": {
+    "protocol_version": { "const": "0.1.0" },
+    "evidence_coverage_summary": {
+      "type": "object",
+      "properties": {
+        "verified_controls": { "type": "array", "items": { "type": "string" } },
+        "declared_unverified_controls": { "type": "array", "items": { "type": "string" } },
+        "missing_evidence_fields": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "standards_and_taxonomy_alignment": {
+      "type": "object",
+      "properties": {
+        "mit_risk_repository_version": { "type": "string", "default": "2026-12-CC-BY-4.0" },
+        "mit_risk_domain_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "MIT-D1_DISCRIMINATION_AND_TOXICITY",
+              "MIT-D2_PRIVACY_AND_SECURITY",
+              "MIT-D3_MISINFORMATION",
+              "MIT-D4_MALICIOUS_ACTORS_AND_MISUSE",
+              "MIT-D5_HUMAN_COMPUTER_INTERACTION",
+              "MIT-D6_SOCIOECONOMIC_AND_ENVIRONMENTAL",
+              "MIT-D7_SYSTEM_SAFETY_FAILURES_AND_LIMITATIONS"
+            ]
+          }
+        },
+        "mit_subdomain_ids": { "type": "array", "items": { "type": "string" } },
+        "iso_42001_control_refs": { "type": "array", "items": { "type": "string" } },
+        "nist_rmf_function_refs": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "sector_type": {
+      "enum": ["school", "clinic_hospital", "police_station"]
+    },
+    "deployment_maturity_stage": {
+      "enum": ["pre_ai_paper_based", "pre_ai_basic_digital", "pilot_ai_assisted", "production_supervised"]
+    },
+    "organization_context": {
+      "type": "object",
+      "required": ["org_id", "industry", "geography"],
+      "properties": {
+        "org_id": { "type": "string", "minLength": 1 },
+        "industry": { "type": "string", "minLength": 1 },
+        "geography": { "type": "string", "minLength": 1 },
+        "linguistic_and_population_context": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "digital_stack": {
+          "type": "object",
+          "properties": {
+            "core_public_system": { "type": "string" },
+            "deployed_agents": { "type": "array", "items": { "type": "string" } },
+            "candidate_use_cases": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      }
+    },
+    "foundational_infrastructure_readiness": {
+      "type": "object",
+      "required": ["record_medium", "power_resilience", "connectivity_mode", "service_hazard_exposure", "deployment_gate_status"],
+      "properties": {
+        "record_medium": {
+          "enum": ["paper_registers_only", "paper_registers_with_periodic_digital_upload", "local_offline_database", "cloud_connected_system"]
+        },
+        "power_resilience": {
+          "enum": ["intermittent_grid_no_backup", "grid_with_battery_or_generator", "resilient_microgrid"]
+        },
+        "connectivity_mode": {
+          "enum": ["offline_first_required", "intermittent_mobile_data", "stable_broadband"]
+        },
+        "service_hazard_exposure": { "type": "array", "items": { "type": "string" } },
+        "deployment_gate_status": {
+          "enum": ["HOLD_FOUNDATIONAL_REMEDIATION_REQUIRED", "CONDITIONAL_PILOT_HUMAN_ONLY", "CLEARED_FOR_SUPERVISED_PILOT"]
+        }
+      }
+    },
+    "silk_diagnostic_baseline": {
+      "type": "object",
+      "required": ["human_readiness_index", "ai_institutional_debt_score", "decision_debt", "governance_debt", "architecture_debt", "transformation_debt", "data_readiness_debt"],
+      "properties": {
+        "human_readiness_index": { "type": "number", "minimum": 0, "maximum": 1 },
+        "ai_institutional_debt_score": { "type": "number", "minimum": 0, "maximum": 1 },
+        "debt_classification": { "type": "string" },
+        "decision_debt": { "type": "number", "minimum": 0, "maximum": 1 },
+        "governance_debt": { "type": "number", "minimum": 0, "maximum": 1 },
+        "architecture_debt": { "type": "number", "minimum": 0, "maximum": 1 },
+        "transformation_debt": { "type": "number", "minimum": 0, "maximum": 1 },
+        "data_readiness_debt": { "type": "number", "minimum": 0, "maximum": 1 },
+        "service_continuity_debt": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "safeguarding_declarations": {
+      "type": "object",
+      "required": ["human_rights_impact_assessment_required", "vulnerable_person_protection_required", "manual_fallback_continuity_verified"],
+      "properties": {
+        "human_rights_impact_assessment_required": { "type": "boolean" },
+        "vulnerable_person_protection_required": { "type": "boolean" },
+        "child_data_protection_required": { "type": "boolean" },
+        "health_data_protection_required": { "type": "boolean" },
+        "criminal_behavior_data_protection_required": { "type": "boolean" },
+        "manual_fallback_continuity_verified": { "type": "boolean" },
+        "assessment_status": { "enum": ["not_assessed", "declared_unverified", "verified_by_authorized_reviewer"] }
+      }
+    },
+    "units_of_governance": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["uog_id", "task_id", "air_accountability_boundary", "air_risk_tiering", "decision_science", "neuroscience_guardrails"],
+        "properties": {
+          "uog_id": { "type": "string", "minLength": 1 },
+          "task_id": { "type": "string", "minLength": 1 },
+          "air_accountability_boundary": {
+            "type": "object",
+            "required": ["accountable_owner_role", "authorized_by_institutional_head_role", "permitted_tools", "sub_agent_delegation_allowed", "kill_switch_state"],
+            "properties": {
+              "accountable_owner_role": { "type": "string" },
+              "authorized_by_institutional_head_role": { "type": "string" },
+              "authorization_timestamp": { "type": "string", "format": "date-time" },
+              "permitted_tools": { "type": "array", "items": { "type": "string" } },
+              "sub_agent_delegation_allowed": { "type": "boolean" },
+              "kill_switch_state": { "enum": ["pre_deployment_hold", "active", "paused_for_review", "revoked"] }
+            }
+          },
+          "air_risk_tiering": {
+            "type": "object",
+            "required": ["agency_score", "impact_score", "reach_score"],
+            "properties": {
+              "agency_score": { "type": "number", "minimum": 0, "maximum": 1 },
+              "impact_score": { "type": "number", "minimum": 0, "maximum": 1 },
+              "reach_score": { "type": "number", "minimum": 0, "maximum": 1 }
+            }
+          },
+          "decision_science": {
+            "type": "object",
+            "required": ["door_type", "autonomy_mode", "confidence_threshold", "daci"],
+            "properties": {
+              "door_type": { "enum": ["two_way_door", "one_way_door"] },
+              "autonomy_mode": { "enum": ["human_only_skill_reserve", "human_in_the_loop", "supervised_decision_support"] },
+              "confidence_threshold": { "type": "number", "minimum": 0, "maximum": 1 },
+              "daci": {
+                "type": "object",
+                "required": ["driver", "approver", "informed"],
+                "properties": {
+                  "driver": { "type": "string" },
+                  "approver": { "type": "string" },
+                  "contributors": { "type": "array", "items": { "type": "string" } },
+                  "informed": { "type": "array", "items": { "type": "string" } }
+                }
+              }
+            }
+          },
+          "neuroscience_guardrails": {
+            "type": "object",
+            "required": ["min_human_review_seconds", "max_consecutive_reviews"],
+            "properties": {
+              "min_human_review_seconds": { "type": "integer", "minimum": 0 },
+              "max_consecutive_reviews": { "type": "integer", "minimum": 1 }
+            }
+          },
+          "continuous_reassessment": {
+            "type": "object",
+            "properties": {
+              "max_override_rate_before_downgrade": { "type": "number", "minimum": 0, "maximum": 1 },
+              "auto_downgrade_on_rubber_stamp": { "type": "boolean" },
+              "vortex_widening_triggers": {
+                "type": "object",
+                "properties": {
+                  "reopen_on_dataset_change": { "type": "boolean", "default": true },
+                  "reopen_on_model_drift": { "type": "boolean", "default": true },
+                  "reopen_on_policy_update": { "type": "boolean", "default": true },
+                  "widened_oversight_mode": {
+                    "type": "string",
+                    "enum": ["human_in_the_loop", "shadow_calibration_revalidation", "human_only_skill_reserve"]
+                  }
+                }
+              }
+            }
+          },
+          "multi_agent_orchestration_guardrails": {
+            "type": "object",
+            "properties": {
+              "hierarchy_role": { "type": "string", "enum": ["worker_agent", "junior_agent", "supervisor_agent", "manager_agent"] },
+              "max_agents_per_human_manager": { "type": "integer", "minimum": 1, "default": 15 },
+              "max_permission_checks_per_task": { "type": "integer", "minimum": 1, "default": 5 },
+              "max_sub_agent_spawn_depth": { "type": "integer", "minimum": 0, "default": 2 },
+              "max_ceremonial_chatter_ratio": { "type": "number", "minimum": 0, "maximum": 1, "default": 0.1 }
+            }
+          },
+          "stop_and_escalation_guardrails": {
+            "type": "object",
+            "properties": {
+              "max_failed_attempts_before_handoff": { "type": "integer", "minimum": 1, "default": 2 },
+              "max_velocity_multiplier": { "type": "number", "minimum": 1, "default": 1.5 },
+              "max_refund_approval_rate": { "type": "number", "minimum": 0, "maximum": 1, "default": 0.25 },
+              "max_escalation_pickup_seconds": { "type": "integer", "minimum": 1, "default": 900 },
+              "require_post_execution_reconciliation": { "type": "boolean", "default": true },
+              "auto_trigger_kill_switch_on_stop_bypass": { "type": "boolean", "default": true }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+

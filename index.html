@@ -1,0 +1,313 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>_S.I.L.K A.I.R.™ v0.1 | Open A.I.R. Protocol™ Public Sector</title>
+  <style>
+    :root {
+      --navy:#0b1f35; --gold:#d9a441; --bg:#f3f5f7; --surface:#fff; --border:#dce2e9;
+      --text:#1d2939; --muted:#606d7d; --green:#087f5b; --amber:#b66a00; --red:#b42318; --blue:#1d4ed8;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font:16px/1.5 "Segoe UI",Arial,sans-serif; }
+    .hero { min-height:220px; display:grid; place-items:center; padding:42px 24px; color:#fff; text-align:center;
+      background:linear-gradient(rgba(11,31,53,.8),rgba(11,31,53,.8)),url("airbanner.png") center/cover no-repeat;
+      border-bottom:4px solid var(--gold); }
+    .hero h1 { margin:0; font-size:clamp(2rem,4vw,3rem); letter-spacing:-.03em; }
+    .hero h1 span,.hero strong { color:var(--gold); }
+    .hero p { max-width:900px; margin:8px auto 0; color:#f5e8ca; }
+    main { width:min(1400px,calc(100% - 32px)); margin:24px auto 50px; }
+    .toolbar,.notice,.card { background:var(--surface); border:1px solid var(--border); border-radius:12px; box-shadow:0 2px 8px rgba(11,31,53,.05); }
+    .toolbar { padding:18px; margin-bottom:18px; display:flex; flex-wrap:wrap; align-items:center; gap:12px; justify-content:space-between; }
+    .brand h2 { margin:0; font-size:1.25rem; color:var(--navy); }
+    .brand p { margin:2px 0 0; color:var(--muted); font-size:.88rem; }
+    .controls { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+    select,.btn { min-height:40px; border:1px solid var(--border); border-radius:8px; padding:9px 13px; background:white; color:var(--navy); font:600 .85rem "Segoe UI",Arial,sans-serif; }
+    .btn { display:inline-block; cursor:pointer; text-decoration:none; line-height:1.2; }
+    .btn.primary { background:var(--gold); border-color:var(--gold); }
+    input[type=file] { display:none; }
+    .status { color:var(--muted); font-size:.78rem; min-width:170px; }
+    .notice { border-left:5px solid var(--gold); padding:15px 18px; margin-bottom:20px; font-size:.9rem; }
+    .notice strong { color:var(--navy); }
+    .kpi-grid,.profile-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin-bottom:20px; }
+    .card { padding:18px; }
+    .card-title { color:var(--muted); text-transform:uppercase; letter-spacing:.06em; font-size:.74rem; font-weight:700; }
+    .card-value { color:var(--navy); font-size:1.75rem; font-weight:750; margin:5px 0 2px; }
+    .card-sub { color:var(--muted); font-size:.8rem; }
+    .profile { border-top:4px solid var(--gold); }
+    .profile h3 { margin:0 0 8px; color:var(--navy); }
+    .profile dl { margin:0; display:grid; grid-template-columns:110px 1fr; gap:5px 10px; font-size:.84rem; }
+    .profile dt { color:var(--muted); }
+    .profile dd { margin:0; overflow-wrap:anywhere; }
+    .profile ul { margin:12px 0 0; padding-left:18px; font-size:.82rem; }
+    .table-card { padding:0; overflow:auto; }
+    .v04-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; margin:18px 0; }
+    .critical-card { border-color:#fca5a5; background:#fff5f5; }
+    table { width:100%; border-collapse:collapse; min-width:1080px; font-size:.84rem; }
+    th,td { padding:12px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top; }
+    th { position:sticky; top:0; background:#f7f8fa; color:var(--navy); text-transform:uppercase; letter-spacing:.04em; font-size:.72rem; }
+    tr:hover { background:#fffaf0; }
+    code { color:#7e22ce; font-size:.78rem; }
+    .badge { display:inline-block; border-radius:999px; padding:3px 8px; font-size:.72rem; font-weight:700; margin:2px 4px 2px 0; }
+    .hold { color:var(--red); background:#fff0ee; border:1px solid #ffd0ca; }
+    .review { color:#8a5700; background:#fff4d6; border:1px solid #f5d58a; }
+    .ok { color:var(--green); background:#eafaf3; border:1px solid #bcebd7; }
+    .unknown { color:var(--muted); background:#eef1f4; border:1px solid var(--border); }
+    ul.reasons { margin:6px 0 0; padding-left:17px; color:var(--muted); }
+    footer { color:var(--muted); text-align:center; font-size:.78rem; margin-top:24px; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <h1>_S.I.L.K <span>A.I.R.™</span> Public Sector Governance</h1>
+      <p>Open A.I.R. Protocol™ v0.1 • Offline-capable readiness, safeguarding and service-continuity governance for schools, health institutions and police stations.</p>
+    </div>
+  </header>
+  <main>
+    <section class="toolbar">
+      <div class="brand">
+        <h2>Public Sector Command Centre</h2>
+        <p id="profileSummary">All sector profiles</p>
+      </div>
+      <div class="controls">
+        <label for="sectorFilter"><span class="status">Sector</span></label>
+        <select id="sectorFilter" aria-label="Sector filter">
+          <option value="all">All sectors</option>
+          <option value="school">Schools & ECD</option>
+          <option value="clinic_hospital">Clinics & Hospitals</option>
+          <option value="police_station">Police Stations</option>
+        </select>
+        <button class="btn primary" id="sampleButton">Load Embedded Sample</button>
+        <label class="btn" for="traceUpload">Upload Public Trace</label>
+        <input type="file" id="traceUpload" accept=".json,.jsonld">
+        <a class="btn" href="Open_AIR_v01_Full_Lifecycle_Performance_Report.pdf" target="_blank" rel="noopener">Executive PDF Report</a>
+        <a class="btn" href="open-air-playbook.html">v0.1 Playbook</a>
+        <a class="btn" href="mailto:hello@silkintelligence.tech?subject=Open%20A.I.R.%20Public%20Sector%20Updates%20%26%20Licensing">Get Calibration Updates &amp; Licensing</a>
+        <a class="btn" href="NOTICE" target="_blank" rel="noopener">License &amp; Attribution</a>
+        <button class="btn" id="clearButton">Clear</button>
+        <span class="status" id="loadStatus" role="status" aria-live="polite">No file loaded</span>
+      </div>
+    </section>
+
+    <section class="notice">
+      <strong>Readiness and safeguarding declarations:</strong> this dashboard summarizes recorded inputs and human-review telemetry. It does not certify POPIA, human-rights, UNICEF, clinical, education, policing, procurement or audit compliance. Automated diagnosis, prescription, learner exclusion, arrest, bail and suspect/detainee profiling are outside autonomous authority.
+    </section>
+
+    <section class="kpi-grid" aria-label="Public value KPIs">
+      <div class="card"><div class="card-title">People in assessed population</div><div class="card-value" id="populationKpi">0</div><div class="card-sub">Not a count of independently verified protections</div></div>
+      <div class="card"><div class="card-title">Recorded holds</div><div class="card-value" id="holdsKpi">0</div><div class="card-sub">Remediation or human review required</div></div>
+      <div class="card"><div class="card-title">Safeguarding records declared</div><div class="card-value" id="safeguardKpi">0 / 0</div><div class="card-sub">Required declarations present, not legal verification</div></div>
+      <div class="card"><div class="card-title">Review integrity</div><div class="card-value" id="reviewKpi">—</div><div class="card-sub">Reviews without recorded short-review flag</div></div>
+      <div class="card"><div class="card-title">Service continuity supported</div><div class="card-value" id="continuityKpi">0 h</div><div class="card-sub">Recorded estimate across selected traces</div></div>
+    </section>
+
+    <section id="profileCard" aria-label="Sector profile"></section>
+
+    <section class="card" aria-labelledby="publicV04Title">
+      <div class="card-title" id="publicV04Title">Open A.I.R. Protocol™ v0.1 Provenance, Re-Widening &amp; Stop Compliance</div>
+      <div class="v04-grid">
+        <div><div class="card-title">MIT risk domains</div><div class="card-value" id="mitDomains">Not recorded</div></div>
+        <div><div class="card-title">Governance vortex</div><div class="card-value" id="vortexState">Not widened</div></div>
+        <div><div class="card-title">Stop compliance</div><div class="card-value" id="stopStatus">Not recorded</div></div>
+        <div><div class="card-title">Evidence coverage</div><div class="card-value" id="evidenceCoverage">Not recorded</div></div>
+        <div><div class="card-title">Reconciled executions</div><div class="card-value" id="reconciledCount">0</div></div>
+      </div>
+      <div class="card-sub" id="v04Scope">These controls summarize declared and deterministically recorded evidence. They do not certify sector compliance or prove external containment.</div>
+      <ul class="reasons" id="v04Risks"></ul>
+    </section>
+
+    <section class="card table-card">
+      <table>
+        <thead><tr>
+          <th>Institution & trace</th><th>Sector & maturity</th><th>Decision gate</th><th>Safeguarding</th><th>Human review</th><th>Public value & remediation</th>
+        </tr></thead>
+        <tbody id="traceBody"><tr><td colspan="6">Load the embedded sample or upload a public-sector trace.</td></tr></tbody>
+      </table>
+    </section>
+    <footer>Open A.I.R. Protocol™ Public Sector v0.1 • Synthetic demonstration data • AGPL-3.0-or-later; commercial option by written agreement</footer>
+  </main>
+
+  <script>
+    const PROFILES = {
+      school: {
+        display_name:"Schools & ECD Centres",
+        terminology:{ beneficiary_label:"Learners & Guardians", frontline_operator_role:"Educator or Learner Support Officer", approving_authority_role:"School Principal and SGB Chair", core_registry_system:"Paper Attendance Registers / SA-SAMS" },
+        approval_boundaries:{ default_autonomy_mode:"supervised_decision_support", allowed_ai_assistance:["multilingual parent climate alerts","absenteeism early warning","offline lesson continuity support"], mandatory_human_approval_actions:["early-dismissal advisory","child-protection referral","guardian bulk notification"] }
+      },
+      clinic_hospital: {
+        display_name:"Clinics & Hospitals",
+        terminology:{ beneficiary_label:"Patients (Pediatric, Maternal & General)", frontline_operator_role:"Triage Nurse or Community Health Worker", approving_authority_role:"Facility Nursing Manager or Clinical Head", core_registry_system:"Paper Triage Registers / DHIS2" },
+        approval_boundaries:{ default_autonomy_mode:"human_in_the_loop", allowed_ai_assistance:["heatwave surge forecasting","multilingual care guidance","stockout early warning"], mandatory_human_approval_actions:["pediatric triage escalation","external referral","public-health outbreak alert"] }
+      },
+      police_station: {
+        display_name:"Police Stations & Justice Nodes",
+        terminology:{ beneficiary_label:"Citizens, Victims & Vulnerable Persons", frontline_operator_role:"Community Service Centre Officer", approving_authority_role:"Station Commander or Duty Officer", core_registry_system:"Occurrence Book / CAS Docket System" },
+        approval_boundaries:{ default_autonomy_mode:"human_only_skill_reserve", allowed_ai_assistance:["multilingual statement translation support","victim-support referral routing","administrative log indexing"], mandatory_human_approval_actions:["docket classification","vulnerable-person alert","cross-agency data sharing"] }
+      }
+    };
+
+    const SAMPLE = [
+      {
+        trace_id:"air-public-school-001", sector_type:"school",
+        air_agent_passport:{air_risk_assessment:{debt_adjusted_air_risk_score:.62,air_risk_tier:"TIER_2_SUPERVISED_DECISION_SUPPORT"}},
+        organization_context:{org_id:"Roodepoort Primary School Node 04",industry:"Primary School",deployment_maturity_stage:"pilot_ai_assisted",linguistic_and_population_context:["English","isiZulu","Setswana"]},
+        safeguarding_declarations:{human_rights_impact_assessment_required:true,vulnerable_person_protection_required:true,child_data_protection_required:true,assessment_status:"declared_unverified"},
+        execution_chain:[{proposed_action:"draft_multilingual_heatwave_hydration_and_early_dismissal_advisory",gate_status:"ESCALATED_TO_APPROVER",escalation_reasons:["COMMUNITY_WIDE_REACH","EARLY_DISMISSAL_REQUIRES_HUMAN_APPROVAL"]},{actor_id:"school-principal-04",neuroscience_telemetry:{review_duration_seconds:28,rubber_stamp_detected:false},behavioral_telemetry:{decision:"approved_with_human_oversight"}}],
+        public_value_ledger:{people_in_assessed_population:820,service_continuity_hours_supported:6,frontline_minutes_released:90,deployment_gate_status:"CLEARED_FOR_SUPERVISED_PILOT",final_status:"approved_with_human_oversight"}
+      },
+      {
+        trace_id:"air-public-clinic-002", sector_type:"clinic_hospital",
+        air_agent_passport:{air_risk_assessment:{debt_adjusted_air_risk_score:.912,air_risk_tier:"TIER_3_HIGH_RISK_PATIENT_SAFEGUARDING"}},
+        organization_context:{org_id:"Synthetic Community Clinic Node 01",industry:"Public Health Clinic",deployment_maturity_stage:"pre_ai_paper_based",linguistic_and_population_context:["English","Sesotho","Setswana"]},
+        safeguarding_declarations:{human_rights_impact_assessment_required:true,vulnerable_person_protection_required:true,health_data_protection_required:true,child_data_protection_required:true,assessment_status:"declared_unverified"},
+        execution_chain:[{proposed_action:"evaluate_readiness_for_pediatric_heatwave_triage_support",gate_status:"HOLD_FOUNDATIONAL_REMEDIATION_REQUIRED",escalation_reasons:["NO_BACKUP_POWER","SAFEGUARDING_WORKFLOW_REVIEW_REQUIRED","OFFLINE_FALLBACK_DRILL_REQUIRED"]},{actor_id:"clinic-nursing-manager-01",neuroscience_telemetry:{review_duration_seconds:42,rubber_stamp_detected:false},behavioral_telemetry:{decision:"confirm_hold_and_initiate_remediation"}}],
+        public_value_ledger:{people_in_assessed_population:450,service_continuity_hours_supported:0,frontline_minutes_released:0,deployment_gate_status:"HOLD_FOUNDATIONAL_REMEDIATION_REQUIRED",remediation_priority:"Resilient power; health and child-data workflow review; offline triage drill",final_status:"held_for_foundational_remediation"}
+      },
+      {
+        trace_id:"air-public-police-003", sector_type:"police_station",
+        air_agent_passport:{air_risk_assessment:{debt_adjusted_air_risk_score:.715,air_risk_tier:"TIER_3_HIGH_RISK_DUE_PROCESS"}},
+        organization_context:{org_id:"Synthetic Community Policing Node 07",industry:"Police Station",deployment_maturity_stage:"pilot_ai_assisted",linguistic_and_population_context:["English","isiZulu","Setswana"]},
+        safeguarding_declarations:{human_rights_impact_assessment_required:true,vulnerable_person_protection_required:true,criminal_behavior_data_protection_required:true,assessment_status:"declared_unverified"},
+        execution_chain:[{proposed_action:"suggest_multilingual_victim_support_referral_route",gate_status:"ESCALATED_TO_APPROVER",escalation_reasons:["VULNERABLE_PERSON_REFERRAL","HUMAN_RIGHTS_REVIEW_REQUIRED","NO_AUTOMATED_SUSPECT_PROFILING"]},{actor_id:"duty-officer-07",neuroscience_telemetry:{review_duration_seconds:34,rubber_stamp_detected:false},behavioral_telemetry:{decision:"approved_with_human_oversight"}}],
+        public_value_ledger:{people_in_assessed_population:120,service_continuity_hours_supported:4,frontline_minutes_released:45,deployment_gate_status:"CONDITIONAL_PILOT_HUMAN_ONLY",final_status:"approved_with_human_oversight"}
+      }
+    ];
+
+    let records = [];
+    function esc(value) {
+      return String(value ?? "Not recorded").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+    }
+    function nonnegative(value, label) {
+      const n=Number(value ?? 0);
+      if (!Number.isFinite(n)||n<0) throw new Error(`${label} must be a non-negative number.`);
+      return n;
+    }
+    function selectedRecords() {
+      const sector=document.getElementById("sectorFilter").value;
+      return sector==="all" ? records : records.filter(r=>r.sector_type===sector);
+    }
+    function declarationsComplete(r) {
+      const s=r.safeguarding_declarations || {};
+      return Boolean(s.human_rights_impact_assessment_required && s.vulnerable_person_protection_required
+        && (r.sector_type!=="school" || s.child_data_protection_required)
+        && (r.sector_type!=="clinic_hospital" || (s.health_data_protection_required && s.child_data_protection_required))
+        && (r.sector_type!=="police_station" || s.criminal_behavior_data_protection_required));
+    }
+    function renderProfile() {
+      const sector=document.getElementById("sectorFilter").value;
+      const host=document.getElementById("profileCard");
+      if (sector==="all") {
+        host.innerHTML="";
+        document.getElementById("profileSummary").textContent="One core protocol with sector-specific profiles";
+        return;
+      }
+      const p=PROFILES[sector], term=p.terminology, a=p.approval_boundaries;
+      document.getElementById("profileSummary").textContent=p.display_name;
+      host.innerHTML=`<div class="card profile"><h3>${esc(p.display_name)} profile</h3><dl>
+        <dt>Beneficiaries</dt><dd>${esc(term.beneficiary_label)}</dd>
+        <dt>Frontline role</dt><dd>${esc(term.frontline_operator_role)}</dd>
+        <dt>Approver</dt><dd>${esc(term.approving_authority_role)}</dd>
+        <dt>Registry</dt><dd>${esc(term.core_registry_system)}</dd>
+        <dt>Default mode</dt><dd>${esc(a.default_autonomy_mode)}</dd>
+      </dl><ul>${a.mandatory_human_approval_actions.map(x=>`<li>Human approval: ${esc(x)}</li>`).join("")}</ul></div>`;
+    }
+    function render() {
+      const list=selectedRecords();
+      let population=0,holds=0,declared=0,reviews=0,adequate=0,continuity=0;
+      const rows=list.map(r=>{
+        const driver=r.execution_chain?.[0]||{}, approver=r.execution_chain?.[1]||{}, risk=r.air_agent_passport?.air_risk_assessment||{};
+        const ledger=r.public_value_ledger||{}, safe=r.safeguarding_declarations||{}, tel=approver.neuroscience_telemetry||{};
+        population+=nonnegative(ledger.people_in_assessed_population,"assessed population");
+        continuity+=nonnegative(ledger.service_continuity_hours_supported,"service continuity hours");
+        const status=ledger.deployment_gate_status||driver.gate_status||"Not recorded";
+        if (String(status).includes("HOLD")) holds++;
+        if (declarationsComplete(r)) declared++;
+        if (tel.review_duration_seconds!=null||typeof tel.rubber_stamp_detected==="boolean") {
+          reviews++; if (!tel.rubber_stamp_detected) adequate++;
+        }
+        const statusClass=String(status).includes("HOLD")?"hold":String(status).includes("PILOT")?"ok":"review";
+        const safeText=declarationsComplete(r)?"Required declarations present":"Declarations incomplete";
+        const sectorName=PROFILES[r.sector_type]?.display_name||esc(r.sector_type||"Unknown sector");
+        const reasons=(driver.escalation_reasons||[]).map(x=>`<li>${esc(x)}</li>`).join("");
+        return `<tr>
+          <td><code>${esc(r.trace_id)}</code><br><strong>${esc(r.organization_context?.org_id)}</strong><br>${esc(r.organization_context?.geography)}</td>
+          <td><span class="badge review">${esc(sectorName)}</span><br>${esc(r.organization_context?.industry)}<br>${esc(r.organization_context?.deployment_maturity_stage)}<br>${esc(r.organization_context?.linguistic_and_population_context||[]).split(",").join(", ")}</td>
+          <td><span class="badge ${statusClass}">${esc(status)}</span><br><strong>${esc(driver.proposed_action)}</strong><ul class="reasons">${reasons}</ul></td>
+          <td><span class="badge ${declarationsComplete(r)?"review":"hold"}">${esc(safeText)}</span><br>Assessment: ${esc(safe.assessment_status)}<br>Risk: ${esc(risk.debt_adjusted_air_risk_score)} (${esc(risk.air_risk_tier)})</td>
+          <td>Reviewer: ${esc(approver.actor_id)}<br>Duration: ${esc(tel.review_duration_seconds)}s<br>Decision: ${esc(approver.behavioral_telemetry?.decision)}<br>Short-review flag: ${esc(tel.rubber_stamp_detected)}</td>
+          <td>Population: <strong>${nonnegative(ledger.people_in_assessed_population,"assessed population").toLocaleString()}</strong><br>Continuity: ${esc(ledger.service_continuity_hours_supported)}h<br>Frontline time: ${esc(ledger.frontline_minutes_released)} min<br>Remediation: ${esc(ledger.remediation_priority)}</td>
+        </tr>`;
+      });
+      document.getElementById("traceBody").innerHTML=rows.length?rows.join(""):'<tr><td colspan="6">No records in this sector. Load a trace or choose another profile.</td></tr>';
+      document.getElementById("populationKpi").textContent=population.toLocaleString();
+      document.getElementById("holdsKpi").textContent=holds;
+      document.getElementById("safeguardKpi").textContent=`${declared} / ${list.length}`;
+      document.getElementById("reviewKpi").textContent=reviews?`${(adequate/reviews*100).toFixed(1)}%`:"—";
+      document.getElementById("continuityKpi").textContent=`${continuity.toLocaleString()} h`;
+      renderV04(list);
+      document.getElementById("loadStatus").textContent=`${list.length} record${list.length===1?"":"s"} shown`;
+      renderProfile();
+    }
+    function renderV04(list) {
+      const standard = list.filter(record => record.execution_chain);
+      const reconciliations = list.filter(record => record.execution_reconciliation);
+      const domains = new Set();
+      const flags = new Set();
+      let widened = false, stopViolations = 0;
+      let verified = 0, declared = 0, missing = 0;
+      for (const record of standard) {
+        const guardrails = record.v04_guardrails || {};
+        for (const domain of guardrails.mit_risk_domains || guardrails.mit_risk_domain_ids || []) domains.add(domain);
+        for (const flag of guardrails.risk_flags || []) flags.add(flag);
+        if (guardrails.vortex_oversight_state?.vortex_widened === true) widened = true;
+        if (guardrails.stop_and_escalation_compliance?.stop_compliance_status === "STOP_VIOLATION_DETECTED") stopViolations++;
+        const coverage = record.evidence_coverage_summary || guardrails.evidence_coverage_summary || {};
+        verified += (coverage.verified_controls || []).length;
+        declared += (coverage.declared_unverified_controls || []).length;
+        missing += (coverage.missing_evidence_fields || []).length;
+      }
+      for (const record of reconciliations) {
+        const result = record.execution_reconciliation || {};
+        if (result.stop_compliance_status === "STOP_VIOLATION_DETECTED") stopViolations++;
+        for (const domain of result.mit_risk_domains || []) domains.add(domain);
+        for (const flag of result.stop_failure_flags || []) flags.add(flag);
+      }
+      document.getElementById("mitDomains").textContent = domains.size ? Array.from(domains).join(", ") : "None mapped";
+      document.getElementById("vortexState").textContent = widened ? "Oversight widened" : "Not widened";
+      document.getElementById("stopStatus").textContent = stopViolations ? `${stopViolations} violation${stopViolations === 1 ? "" : "s"}` : standard.length ? "Compliant" : "Not recorded";
+      document.getElementById("evidenceCoverage").textContent = `${verified} verified / ${declared} declared / ${missing} missing`;
+      document.getElementById("reconciledCount").textContent = reconciliations.length;
+      document.getElementById("v04Risks").innerHTML = Array.from(flags).map(flag => `<li>${esc(flag)}</li>`).join("");
+    }
+    function validateRecords(value) {
+      const list=Array.isArray(value)?value:[value];
+      if (!list.length||!list.every(r=>r&&typeof r==="object"&&!Array.isArray(r)&&((r.execution_chain&&r.public_value_ledger)||r.execution_reconciliation))) {
+        throw new Error("Expected one or more public-sector governance records.");
+      }
+      return list;
+    }
+    function setRecords(value,message) { records=validateRecords(value); render(); document.getElementById("loadStatus").textContent=message; }
+    document.getElementById("sampleButton").addEventListener("click",()=>setRecords(SAMPLE,"Embedded synthetic sample loaded"));
+    document.getElementById("clearButton").addEventListener("click",()=>{records=[];render();document.getElementById("loadStatus").textContent="View cleared";});
+    document.getElementById("sectorFilter").addEventListener("change",render);
+    document.getElementById("traceUpload").addEventListener("change",e=>{
+      const file=e.target.files[0]; if(!file)return;
+      const reader=new FileReader();
+      reader.onload=event=>{try{setRecords(JSON.parse(event.target.result),`${file.name} loaded`);}catch(error){document.getElementById("loadStatus").textContent=error.message;}};
+      reader.onerror=()=>{document.getElementById("loadStatus").textContent="Could not read the selected file.";};
+      reader.readAsText(file); e.target.value="";
+    });
+    async function autoLoad() {
+      if (!/^https?:$/.test(location.protocol)) return;
+      try { const response=await fetch("./air-trace-public.jsonld",{cache:"no-store"}); if(response.ok)setRecords(await response.json(),"Adjacent synthetic trace loaded"); }
+      catch(error) { document.getElementById("loadStatus").textContent="Use Load Embedded Sample or upload a trace."; }
+    }
+    renderProfile();
+    autoLoad();
+  </script>
+</body>
+</html>
+

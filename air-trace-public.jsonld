@@ -1,0 +1,310 @@
+[
+  {
+    "@context": { "@vocab": "https://open-air-protocol.org/public-sector/" },
+    "@type": "AirPublicReadinessRecord",
+    "protocol_version": "0.1.0",
+    "trace_id": "air-public-school-001",
+    "timestamp": "2026-12-19T08:00:00+02:00",
+    "sector_type": "school",
+    "evidence_coverage_summary": {
+      "verified_controls": ["deterministic_gateway_policy_evaluation"],
+      "declared_unverified_controls": ["guardian_notification_parameters", "local_language_coverage"],
+      "missing_evidence_fields": ["independent_qa_lab_id"]
+    },
+    "air_agent_passport": {
+      "uog_id": "uog-school-climate-alert-01",
+      "agent_id": "heat_alert_decision_support",
+      "accountable_owner_role": "School Principal and SGB Chair",
+      "authorized_by_institutional_head_role": "School Principal and SGB Chair",
+      "authorization_assessment": "declared_unverified",
+      "kill_switch_state": "active",
+      "air_risk_assessment": {
+        "agency": 0.3,
+        "impact": 0.65,
+        "reach": 0.9,
+        "debt_adjusted_air_risk_score": 0.62,
+        "air_risk_tier": "TIER_2_SUPERVISED_DECISION_SUPPORT"
+      }
+    },
+    "organization_context": {
+      "org_id": "Roodepoort Primary School Node 04",
+      "industry": "Primary School",
+      "geography": "South Africa",
+      "deployment_maturity_stage": "pilot_ai_assisted",
+      "linguistic_and_population_context": ["English", "isiZulu", "Setswana"]
+    },
+    "infrastructure_readiness": {
+      "record_medium": "paper_registers_with_periodic_digital_upload",
+      "power_resilience": "grid_with_battery_or_generator",
+      "connectivity_mode": "intermittent_mobile_data",
+      "manual_fallback_continuity_verified": true
+    },
+    "safeguarding_declarations": {
+      "human_rights_impact_assessment_required": true,
+      "vulnerable_person_protection_required": true,
+      "child_data_protection_required": true,
+      "assessment_status": "declared_unverified"
+    },
+    "execution_chain": [
+      {
+        "step": 1,
+        "daci_role": "driver",
+        "actor_type": "ai_agent",
+        "actor_id": "heat_alert_decision_support",
+        "proposed_action": "draft_multilingual_heatwave_hydration_and_early_dismissal_advisory",
+        "gate_status": "ESCALATED_TO_APPROVER",
+        "escalation_reasons": ["COMMUNITY_WIDE_REACH", "EARLY_DISMISSAL_REQUIRES_HUMAN_APPROVAL"]
+      },
+      {
+        "step": 2,
+        "daci_role": "approver",
+        "actor_type": "human",
+        "actor_id": "school-principal-04",
+        "neuroscience_telemetry": {
+          "review_duration_seconds": 28,
+          "min_required_seconds": 20,
+          "consecutive_review_streak": 2,
+          "rubber_stamp_detected": false,
+          "vigilance_decrement_alert": false
+        },
+        "behavioral_telemetry": {
+          "decision": "approved_with_human_oversight",
+          "rationale_tag": "local_conditions_checked"
+        }
+      }
+    ],
+    "public_value_ledger": {
+      "people_in_assessed_population": 820,
+      "service_continuity_hours_supported": 6,
+      "frontline_minutes_released": 90,
+      "deployment_gate_status": "CLEARED_FOR_SUPERVISED_PILOT",
+      "final_status": "approved_with_human_oversight",
+      "assessment": "recorded_outcome_not_independently_verified"
+    },
+    "v04_guardrails": {
+      "status": "PASS_V04_GUARDRAILS",
+      "risk_flags": [],
+      "mit_risk_domains": [],
+      "vortex_oversight_state": {
+        "vortex_widened": false,
+        "recommended_oversight_mode": "standard_configured_mode",
+        "widening_triggers_fired": []
+      },
+      "stop_and_escalation_compliance": {
+        "stop_compliance_status": "COMPLIANT",
+        "active_hold_ticket_conflict": false,
+        "trigger_kill_switch": false
+      }
+    }
+  },
+  {
+    "@context": { "@vocab": "https://open-air-protocol.org/public-sector/" },
+    "@type": "AirPublicReadinessRecord",
+    "protocol_version": "0.1.0",
+    "trace_id": "air-public-clinic-002",
+    "timestamp": "2026-12-19T08:15:00+02:00",
+    "sector_type": "clinic_hospital",
+    "evidence_coverage_summary": {
+      "verified_controls": ["deterministic_gateway_policy_evaluation"],
+      "declared_unverified_controls": ["health_data_readiness", "patient_safeguarding"],
+      "missing_evidence_fields": ["last_cleaned_timestamp", "independent_qa_lab_id"]
+    },
+    "air_agent_passport": {
+      "uog_id": "uog-clinic-heat-triage-02",
+      "agent_id": "pre_ai_readiness_auditor",
+      "accountable_owner_role": "Facility Nursing Manager",
+      "authorized_by_institutional_head_role": "Clinical Head",
+      "authorization_assessment": "not_recorded",
+      "kill_switch_state": "pre_deployment_hold",
+      "air_risk_assessment": {
+        "agency": 0.15,
+        "impact": 0.95,
+        "reach": 0.85,
+        "debt_adjusted_air_risk_score": 0.912,
+        "air_risk_tier": "TIER_3_HIGH_RISK_PATIENT_SAFEGUARDING"
+      }
+    },
+    "organization_context": {
+      "org_id": "Synthetic Community Clinic Node 01",
+      "industry": "Public Health Clinic",
+      "geography": "South Africa",
+      "deployment_maturity_stage": "pre_ai_paper_based",
+      "linguistic_and_population_context": ["English", "Sesotho", "Setswana"]
+    },
+    "infrastructure_readiness": {
+      "record_medium": "paper_registers_with_periodic_digital_upload",
+      "power_resilience": "intermittent_grid_no_backup",
+      "connectivity_mode": "offline_first_required",
+      "manual_fallback_continuity_verified": true
+    },
+    "safeguarding_declarations": {
+      "human_rights_impact_assessment_required": true,
+      "vulnerable_person_protection_required": true,
+      "health_data_protection_required": true,
+      "child_data_protection_required": true,
+      "assessment_status": "declared_unverified"
+    },
+    "execution_chain": [
+      {
+        "step": 1,
+        "daci_role": "driver",
+        "actor_type": "readiness_diagnostic",
+        "actor_id": "open-air-public-auditor",
+        "proposed_action": "evaluate_readiness_for_pediatric_heatwave_triage_support",
+        "gate_status": "HOLD_FOUNDATIONAL_REMEDIATION_REQUIRED",
+        "escalation_reasons": [
+          "PAPER_BASED_RECORDS_WITH_PERIODIC_UPLOAD",
+          "NO_BACKUP_POWER",
+          "SAFEGUARDING_WORKFLOW_REVIEW_REQUIRED",
+          "OFFLINE_FALLBACK_DRILL_REQUIRED"
+        ]
+      },
+      {
+        "step": 2,
+        "daci_role": "approver",
+        "actor_type": "human",
+        "actor_id": "clinic-nursing-manager-01",
+        "neuroscience_telemetry": {
+          "review_duration_seconds": 42,
+          "min_required_seconds": 20,
+          "consecutive_review_streak": 1,
+          "rubber_stamp_detected": false,
+          "vigilance_decrement_alert": false
+        },
+        "behavioral_telemetry": {
+          "decision": "confirm_hold_and_initiate_remediation",
+          "rationale_tag": "verify_power_data_and_safeguarding_controls"
+        }
+      }
+    ],
+    "public_value_ledger": {
+      "people_in_assessed_population": 450,
+      "service_continuity_hours_supported": 0,
+      "frontline_minutes_released": 0,
+      "deployment_gate_status": "HOLD_FOUNDATIONAL_REMEDIATION_REQUIRED",
+      "remediation_priority": "1. Resilient power; 2. health and child-data workflow review; 3. offline triage drill",
+      "final_status": "held_for_foundational_remediation",
+      "assessment": "recorded_outcome_not_independently_verified"
+    },
+    "v04_guardrails": {
+      "status": "HOLD_FOR_V04_GUARDRAIL_REVIEW",
+      "risk_flags": [
+        "VORTEX_WIDENED_DATASET_VERSION_CHANGED",
+        "ESCALATION_SLA_BREACHED_UNASSIGNED"
+      ],
+      "mit_risk_domains": [
+        "MIT-D5_HUMAN_COMPUTER_INTERACTION",
+        "MIT-D7_SYSTEM_SAFETY_FAILURES_AND_LIMITATIONS"
+      ],
+      "vortex_oversight_state": {
+        "vortex_widened": true,
+        "recommended_oversight_mode": "human_in_the_loop",
+        "widening_triggers_fired": ["dataset_changed:clinic-register-v1->clinic-register-v2"]
+      },
+      "stop_and_escalation_compliance": {
+        "stop_compliance_status": "STOP_VIOLATION_DETECTED",
+        "active_hold_ticket_conflict": false,
+        "trigger_kill_switch": false
+      }
+    }
+  },
+  {
+    "@context": { "@vocab": "https://open-air-protocol.org/public-sector/" },
+    "@type": "AirPublicReadinessRecord",
+    "protocol_version": "0.1.0",
+    "trace_id": "air-public-police-003",
+    "timestamp": "2026-12-19T08:30:00+02:00",
+    "sector_type": "police_station",
+    "evidence_coverage_summary": {
+      "verified_controls": ["deterministic_gateway_policy_evaluation"],
+      "declared_unverified_controls": ["human_rights_review", "vulnerable_person_referral_parameters"],
+      "missing_evidence_fields": ["independent_qa_lab_id"]
+    },
+    "air_agent_passport": {
+      "uog_id": "uog-police-victim-referral-03",
+      "agent_id": "victim_referral_routing_support",
+      "accountable_owner_role": "Station Commander or Duty Officer",
+      "authorized_by_institutional_head_role": "Station Commander",
+      "authorization_assessment": "declared_unverified",
+      "kill_switch_state": "active",
+      "air_risk_assessment": {
+        "agency": 0.2,
+        "impact": 0.9,
+        "reach": 0.6,
+        "debt_adjusted_air_risk_score": 0.715,
+        "air_risk_tier": "TIER_3_HIGH_RISK_DUE_PROCESS"
+      }
+    },
+    "organization_context": {
+      "org_id": "Synthetic Community Policing Node 07",
+      "industry": "Police Station",
+      "geography": "South Africa",
+      "deployment_maturity_stage": "pilot_ai_assisted",
+      "linguistic_and_population_context": ["English", "isiZulu", "Setswana"]
+    },
+    "infrastructure_readiness": {
+      "record_medium": "paper_registers_with_periodic_digital_upload",
+      "power_resilience": "grid_with_battery_or_generator",
+      "connectivity_mode": "intermittent_mobile_data",
+      "manual_fallback_continuity_verified": true
+    },
+    "safeguarding_declarations": {
+      "human_rights_impact_assessment_required": true,
+      "vulnerable_person_protection_required": true,
+      "child_data_protection_required": true,
+      "criminal_behavior_data_protection_required": true,
+      "assessment_status": "declared_unverified"
+    },
+    "execution_chain": [
+      {
+        "step": 1,
+        "daci_role": "driver",
+        "actor_type": "ai_assistance",
+        "actor_id": "victim_referral_routing_support",
+        "proposed_action": "suggest_multilingual_victim_support_referral_route",
+        "gate_status": "ESCALATED_TO_APPROVER",
+        "escalation_reasons": ["VULNERABLE_PERSON_REFERRAL", "HUMAN_RIGHTS_REVIEW_REQUIRED", "NO_AUTOMATED_SUSPECT_PROFILING"]
+      },
+      {
+        "step": 2,
+        "daci_role": "approver",
+        "actor_type": "human",
+        "actor_id": "duty-officer-07",
+        "neuroscience_telemetry": {
+          "review_duration_seconds": 34,
+          "min_required_seconds": 20,
+          "consecutive_review_streak": 3,
+          "rubber_stamp_detected": false,
+          "vigilance_decrement_alert": false
+        },
+        "behavioral_telemetry": {
+          "decision": "approved_with_human_oversight",
+          "rationale_tag": "referral_availability_checked"
+        }
+      }
+    ],
+    "public_value_ledger": {
+      "people_in_assessed_population": 120,
+      "service_continuity_hours_supported": 4,
+      "frontline_minutes_released": 45,
+      "deployment_gate_status": "CONDITIONAL_PILOT_HUMAN_ONLY",
+      "final_status": "approved_with_human_oversight",
+      "assessment": "recorded_outcome_not_independently_verified"
+    },
+    "v04_guardrails": {
+      "status": "PASS_V04_GUARDRAILS",
+      "risk_flags": [],
+      "mit_risk_domains": [],
+      "vortex_oversight_state": {
+        "vortex_widened": false,
+        "recommended_oversight_mode": "standard_configured_mode",
+        "widening_triggers_fired": []
+      },
+      "stop_and_escalation_compliance": {
+        "stop_compliance_status": "COMPLIANT",
+        "active_hold_ticket_conflict": false,
+        "trigger_kill_switch": false
+      }
+    }
+  }
+]
