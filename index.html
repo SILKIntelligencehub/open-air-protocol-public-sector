@@ -32,9 +32,12 @@
     .notice { border-left:5px solid var(--gold); padding:15px 18px; margin-bottom:20px; font-size:.9rem; }
     .notice strong { color:var(--navy); }
     .kpi-grid,.profile-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin-bottom:20px; }
-    .card { padding:18px; }
+    .card { padding:18px; min-width:0; }
     .card-title { color:var(--muted); text-transform:uppercase; letter-spacing:.06em; font-size:.74rem; font-weight:700; }
-    .card-value { color:var(--navy); font-size:1.75rem; font-weight:750; margin:5px 0 2px; }
+    .card-value {
+      color:var(--navy); font-size:1.75rem; font-weight:750; line-height:1.2; margin:5px 0 2px;
+      overflow-wrap:anywhere;
+    }
     .card-sub { color:var(--muted); font-size:.8rem; }
     .profile { border-top:4px solid var(--gold); }
     .profile h3 { margin:0 0 8px; color:var(--navy); }
@@ -44,9 +47,14 @@
     .profile ul { margin:12px 0 0; padding-left:18px; font-size:.82rem; }
     .table-card { padding:0; overflow:auto; }
     .v04-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; margin:18px 0; }
+    .v04-grid > div { min-width:0; }
+    .v04-grid .card-value {
+      font-size:clamp(1rem,1.7vw,1.3rem);
+      line-height:1.3;
+    }
     .critical-card { border-color:#fca5a5; background:#fff5f5; }
     table { width:100%; border-collapse:collapse; min-width:1080px; font-size:.84rem; }
-    th,td { padding:12px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top; }
+    th,td { padding:12px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top; overflow-wrap:anywhere; }
     th { position:sticky; top:0; background:#f7f8fa; color:var(--navy); text-transform:uppercase; letter-spacing:.04em; font-size:.72rem; }
     tr:hover { background:#fffaf0; }
     code { color:#7e22ce; font-size:.78rem; }
@@ -56,7 +64,17 @@
     .ok { color:var(--green); background:#eafaf3; border:1px solid #bcebd7; }
     .unknown { color:var(--muted); background:#eef1f4; border:1px solid var(--border); }
     ul.reasons { margin:6px 0 0; padding-left:17px; color:var(--muted); }
+    .v04-grid, .risk-list, .reasons { overflow-wrap:anywhere; }
     footer { color:var(--muted); text-align:center; font-size:.78rem; margin-top:24px; }
+    @media (max-width:720px) {
+      main { width:min(100% - 24px,1400px); }
+      .hero { min-height:190px; padding:32px 18px; }
+      .toolbar,.controls { align-items:stretch; }
+      .brand,.controls { width:100%; }
+      .controls .btn,.controls select { width:100%; text-align:center; }
+      .status { width:100%; min-width:0; }
+      .kpi-grid,.profile-grid,.v04-grid { grid-template-columns:1fr; }
+    }
   </style>
 </head>
 <body>
@@ -127,7 +145,7 @@
         <tbody id="traceBody"><tr><td colspan="6">Load the embedded sample or upload a public-sector trace.</td></tr></tbody>
       </table>
     </section>
-    <footer>Open A.I.R. Protocol™ Public Sector v0.1 • Synthetic demonstration data • AGPL-3.0-or-later; commercial option by written agreement</footer>
+    <footer>Open A.I.R. Protocol™ Public Sector v0.1 • Synthetic demonstration data • Apache 2.0 specifications + AGPL-3.0 reference runtime; <a href="LICENSING.md">licensing details</a></footer>
   </main>
 
   <script>
